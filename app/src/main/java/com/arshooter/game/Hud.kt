@@ -8,7 +8,8 @@ class Hud(context: Context) : View(context) {
     var frame: Frame? = null
     var ammo = 30
         set(value) { field = value; invalidate() }
-    val health = linkedMapOf<String, Int>()
+    val health = linkedMapOf<Int, Int>()
+    var myColor = 0
     var myHp = 100
     var medkits = 3
     var info = ""
@@ -21,6 +22,12 @@ class Hud(context: Context) : View(context) {
     private var message = "Crosshair player par rakho"
     private val d = resources.displayMetrics.density
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+
+    private fun hpColor(f: Float) = when {
+        f > 0.5f -> 0xFF4CAF50.toInt()
+        f > 0.25f -> 0xFFFFC107.toInt()
+        else -> 0xFFF44336.toInt()
+    }
 
     fun show(text: String) { message = text; invalidate() }
 
@@ -35,27 +42,55 @@ class Hud(context: Context) : View(context) {
             val s = maxOf(width / f.image.width.toFloat(), height / f.image.height.toFloat())
             val dx = (width - f.image.width * s) / 2
             val dy = (height - f.image.height * s) / 2
-            paint.color = Color.YELLOW
-            f.people.forEach {
-                c.drawRect(it.left * s + dx, it.top * s + dy,
-                    it.right * s + dx, it.bottom * s + dy, paint)
+            f.people.forEach { p ->
+                val l = p.box.left * s + dx
+                val t = p.box.top * s + dy
+                val r = p.box.right * s + dx
+                paint.style = Paint.Style.STROKE
+                paint.color = p.color ?: Color.YELLOW
+                c.drawRect(l, t, r, p.box.bottom * s + dy, paint)
+                c.drawCircle(p.head.x * s + dx, p.head.y * s + dy, p.headR * s, paint)
+                p.color?.let { col ->
+                    val hp = (health[col] ?: 0) / 100f
+                    paint.style = Paint.Style.FILL
+                    paint.color = Color.DKGRAY
+                    c.drawRect(l, t - 14 * d, r, t - 4 * d, paint)
+                    paint.color = hpColor(hp)
+                    c.drawRect(l, t - 14 * d, l + (r - l) * hp, t - 4 * d, paint)
+                }
             }
         }
-
-        paint.color = Color.RED
+        val aim = frame?.let { f ->
+            f.people.any { it.box.contains(f.image.width / 2f, f.image.height / 2f) }
+        } == true
+        paint.style = Paint.Style.STROKE
+        paint.color = if (aim) Color.RED else Color.WHITE
         c.drawCircle(cx, cy, 20 * d, paint)
         c.drawLine(cx - 30 * d, cy, cx + 30 * d, cy, paint)
         c.drawLine(cx, cy - 30 * d, cx, cy + 30 * d, paint)
 
+        val frac = myHp / 100f
         paint.style = Paint.Style.FILL
+        paint.color = 0x88000000.toInt()
+        c.drawRoundRect(16 * d, 24 * d, width - 16 * d, 44 * d, 10 * d, 10 * d, paint)
+        paint.color = hpColor(frac)
+        c.drawRoundRect(16 * d, 24 * d, 16 * d + (width - 32 * d) * frac, 44 * d, 10 * d, 10 * d, paint)
         paint.color = Color.WHITE
+        paint.textSize = 14 * d
+        paint.textAlign = Paint.Align.CENTER
+        c.drawText("HP $myHp / 100", cx, 40 * d, paint)
+        paint.textAlign = Paint.Align.LEFT
         paint.textSize = 18 * d
         paint.setShadowLayer(4f, 0f, 0f, Color.BLACK)
-        c.drawText(info, 16 * d, 56 * d, paint)
-        c.drawText("HP $myHp  AMMO $ammo/30  MED $medkits", 16 * d, 80 * d, paint)
-        var y = 108 * d
-        health.forEach { (team, hp) ->
-            c.drawText("$team  " + if (hp == 0) "OUT" else "$hp HP", 16 * d, y, paint)
+        c.drawText(info, 16 * d, 80 * d, paint)
+        c.drawText("AMMO $ammo/30  MED $medkits", 16 * d, 104 * d, paint)
+        var y = 132 * d
+        health.forEach { (color, hp) ->
+            paint.color = color
+            c.drawRect(16 * d, y - 14 * d, 32 * d, y + 2 * d, paint)
+            paint.color = Color.WHITE
+            val you = if (color == myColor) " (YOU)" else ""
+            c.drawText(colorName(color) + you + "  " + if (hp == 0) "OUT" else "$hp HP", 40 * d, y, paint)
             y += 24 * d
         }
         paint.textAlign = Paint.Align.CENTER

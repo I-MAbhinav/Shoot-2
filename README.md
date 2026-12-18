@@ -1,4 +1,4 @@
-# AR Shooter v0.2 (hotspot multiplayer)
+# AR Shooter v0.3 (hotspot multiplayer)
 
 ## APK kaise banayein (bina Android Studio)
 1. GitHub par public repository banao.
@@ -8,14 +8,12 @@
 
 ## Match kaise shuru karein
 1. Ek phone hotspot on kare, baaki usse Wi-Fi se judein. Join karne wale mobile data band rakhein.
-2. Hotspot wala player apna color chune aur HOST dabaye. Screen par IP dikhega.
-3. Baaki players alag color chunein, IP likhein aur JOIN dabayein.
+2. Hotspot wala player apni vest SCAN kare aur HOST dabaye. Screen par IP dikhega.
+3. Baaki players apni alag color ki vest SCAN karein, IP likhein aur JOIN dabayein.
 Naya match: sab app band karke dobara kholein.
 
 ## Test
-- Saamne wala player chamkeeli RED, BLUE, GREEN ya YELLOW vest pehne.
-- Crosshair us par rakho aur FIRE dabao. Body -20, sir -40.
-- 3, 5, 10 meter par try karo.
+- Alag-alag rang ki chamkeeli vest pehno. Crosshair par player rakho aur FIRE dabao.
 
 ## Safety
 Sirf sehmati wale players ke saath, khuli private jagah me khelo.
