@@ -1,10 +1,10 @@
-# AR Shooter v0.3 (hotspot multiplayer)
+# LFBG v0.6
 
 ## APK kaise banayein (bina Android Studio)
 1. GitHub par public repository banao.
 2. GitHub Desktop se is folder ki saari files push karo (`.github` folder zaroor jaye).
 3. Repo ke **Actions** tab me "Build APK" khatam hone do.
-4. Us run ke neeche **ARShooter-apk** download karo, unzip karke phone me install karo.
+4. Us run ke neeche **LFBG-apk** download karo, unzip karke phone me install karo.
 
 ## Match kaise shuru karein
 1. Ek phone hotspot on kare, baaki usse Wi-Fi se judein. Join karne wale mobile data band rakhein.

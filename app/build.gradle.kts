@@ -18,14 +18,14 @@ if (!poseModel.exists()) {
 }
 
 android {
-    namespace = "com.arshooter.game"
+    namespace = "com.lfbg.game"
     compileSdk = 35
     defaultConfig {
-        applicationId = "com.arshooter.game"
+        applicationId = "com.lfbg.game"
         minSdk = 26
         targetSdk = 35
-        versionCode = 4
-        versionName = "0.4"
+        versionCode = 6
+        versionName = "0.6"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
